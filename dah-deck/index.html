@@ -61,10 +61,10 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      padding: 8cqw var(--pad) 5cqw;
+      padding: 6cqw var(--pad) 5cqw;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: flex-start;
       text-align: left;
       opacity: 0;
@@ -77,6 +77,12 @@
       opacity: 1;
       transform: none;
       pointer-events: auto
+    }
+
+    /* 표지만 수직 중앙 */
+    .cover {
+      justify-content: center;
+      padding-top: 5cqw
     }
 
     .eyebrow {
@@ -122,7 +128,7 @@
 
     /* 목차 */
     .toc h2 {
-      font-size: 4.8cqw;
+      font-size: 3.8cqw;
       font-weight: 800;
       margin-bottom: 3cqw
     }
@@ -171,6 +177,12 @@
       font-weight: 800;
       letter-spacing: -.01em
     }
+
+    .show {
+      justify-content: flex-start
+    }
+
+    .show .grid { margin-top: auto; margin-bottom: auto }
 
     .grid {
       display: grid;
@@ -271,7 +283,8 @@
 
     /* 전시회 시상식 */
     .award-final {
-      align-items: flex-start
+      align-items: flex-start;
+      justify-content: center
     }
 
     .af-wrap {
@@ -337,6 +350,26 @@
       font-weight: 800
     }
 
+    .centered {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 0
+    }
+
+    .centered .eyebrow {
+      position: static;
+      margin-bottom: 1.4cqw
+    }
+
+    .centered h2 {
+      align-self: auto
+    }
+
+    .centered .sub {
+      align-self: auto
+    }
+
     .end .sub {
       font-size: 1.6cqw;
       color: var(--text-dim);
@@ -356,6 +389,133 @@
       text-decoration: underline
     }
 
+    .sites-wrap {
+      display: flex;
+      gap: 3cqw;
+      width: 100%;
+      align-items: start
+    }
+
+    .sites-col {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2cqw
+    }
+
+    .site-card {
+      display: flex;
+      flex-direction: column;
+      gap: .5cqw
+    }
+
+    .site-img {
+      width: 20cqw;
+      height: auto;
+      border-radius: var(--r);
+      border: 1.5px solid var(--pink);
+      display: block
+    }
+
+    .site-img-v {
+      width: 16cqw;
+      height: auto;
+      border-radius: var(--r);
+      display: block
+    }
+
+    .site-v {
+      flex-direction: column;
+      width: 18cqw;
+      flex: 0 0 auto
+    }
+
+    .site-meta {
+      display: flex;
+      flex-direction: column;
+      gap: .1cqw;
+      padding: 0
+    }
+
+    .site-name {
+      font-size: 1.05cqw;
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    .site-desc {
+      font-size: .82cqw;
+      color: var(--text-dim)
+    }
+
+    /* 운영위원회 소개 (로고 + 4 사이트 작게) */
+    .committee {
+      align-items: flex-start
+    }
+
+    .committee-head {
+      display: flex;
+      align-items: center;
+      gap: 2cqw;
+      margin-bottom: 2.8cqw
+    }
+
+    .committee-logo {
+      width: 6.5cqw;
+      height: auto;
+      display: block;
+      border-radius: 50%
+    }
+
+    .committee h2 {
+      font-size: 3.8cqw;
+      font-weight: 800;
+      letter-spacing: -.01em
+    }
+
+    /* 함께한 (로고 2개 크게, 중앙 + 캡션) */
+    .partners {
+      align-items: center;
+      justify-content: center
+    }
+
+    .partners h2 {
+      font-size: 3.4cqw;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      margin-bottom: 4cqw;
+      align-self: flex-start
+    }
+
+    .partners .logo-row {
+      display: flex;
+      gap: 7cqw;
+      align-items: flex-start;
+      justify-content: center;
+      width: 100%;
+      margin-top: 2cqw
+    }
+
+    .partner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4cqw
+    }
+
+    .partner .big-logo {
+      width: 16cqw;
+      height: auto;
+      display: block;
+      border-radius: 50%
+    }
+
+    .partner figcaption {
+      font-size: 1.1cqw;
+      color: var(--text-dim);
+      text-align: center
+    }
+
     /* 라이트박스 (작품 확대 — 여기서만 블러) */
     .lightbox {
       position: absolute;
@@ -365,9 +525,9 @@
       align-items: center;
       justify-content: center;
       padding: 7cqw;
-      background: rgba(0, 0, 0, .62);
-      backdrop-filter: blur(16px) saturate(115%);
-      -webkit-backdrop-filter: blur(16px) saturate(115%);
+      background: rgba(0, 0, 0, .78);
+      backdrop-filter: blur(32px) saturate(120%);
+      -webkit-backdrop-filter: blur(32px) saturate(120%);
       opacity: 0;
       transition: opacity .3s ease
     }
@@ -454,13 +614,13 @@
 
     .lb-info .lb-author {
       font-size: 1.4cqw;
-      color: var(--text-dim);
+      color: var(--text);
       font-weight: 500;
       line-height: 1.45
     }
 
     .lb-info .lb-desc {
-      font-size: 1.35cqw;
+      font-size: 1.1cqw;
       line-height: 1.65;
       color: var(--text-dim);
       margin-top: .6cqw;
@@ -524,33 +684,74 @@
       <div class="t-list">
         <div class="t-row"><span class="num">1</span> 운영위원회 소개</div>
         <div class="t-row"><span class="num">2</span> 교수님 말씀</div>
-        <div class="t-row"><span class="num">3</span> 캐릭터 공모전 시상</div>
-        <div class="t-row"><span class="num">4</span> 장서표 디자인</div>
-        <div class="t-row"><span class="num">5</span> 전시회 포스터</div>
-        <div class="t-row"><span class="num">6</span> 전시회 시상식</div>
-        <div class="t-row"><span class="num">7</span> 단체사진</div>
+        <div class="t-row"><span class="num">3</span> 신규 캐릭터 공모전 시상</div>
+        <div class="t-row"><span class="num">4</span> 장서표 디자인 공모전 시상</div>
+        <div class="t-row"><span class="num">5</span> 전시회 포스터 공모전 시상</div>
+        <div class="t-row"><span class="num">6</span> 프로젝트 전시회 시상식</div>
+        <div class="t-row"><span class="num">7</span> 단체사진 촬영</div>
       </div>
     </section>
 
-    <!-- 3. 위원회 소개 -->
-    <section class="slide divider">
+    <!-- 3. 운영위원회 소개 -->
+    <section class="slide committee">
       <div class="eyebrow">Committee</div>
-      <h2>운영위원회 소개</h2>
-      <div class="sub">{위원회 소개 — 명단/역할 또는 한 줄 멘트}</div>
+      <div class="committee-head">
+        <img class="committee-logo" src="images/로고루시드로고.png" alt="LUCID">
+        <h2>운영위원회 소개</h2>
+      </div>
+      <div class="sites-wrap">
+        <div class="sites-col">
+          <div class="site-card site-h">
+            <img class="site-img" src="images/4-po.png" alt="">
+            <div class="site-meta"><span class="site-name">신규 캐릭터 공모전</span><span class="site-desc">디인예 마스코트 캐릭터
+                공모전</span></div>
+          </div>
+          <div class="site-card site-h">
+            <img class="site-img" src="images/1-po.png" alt="">
+            <div class="site-meta"><span class="site-name">전시회 포스터 공모전</span><span class="site-desc">418 I'M A TEAPOT 전시
+                포스터 공모전</span></div>
+          </div>
+          <div class="site-card site-h">
+            <img class="site-img" src="images/2-po.html.png" alt="">
+            <div class="site-meta"><span class="site-name">장서표 디자인 공모전</span><span class="site-desc">강원과 함께하는 장서표 디자인
+                공모전</span></div>
+          </div>
+        </div>
+        <div class="site-card site-v">
+          <img class="site-img-v" src="images/3-po.png" alt="">
+          <div class="site-meta"><span class="site-name">운영위원회 LUCID</span><span class="site-desc">디지털인문예술전공 운영위원회
+              링크트리</span></div>
+        </div>
+      </div>
     </section>
 
-    <!-- 4. 교수님 말씀 -->
-    <section class="slide divider">
+    <!-- 4. 함께한 -->
+    <section class="slide partners">
+      <div class="eyebrow">With</div>
+      <h2>함께한 분들</h2>
+      <div class="logo-row">
+        <figure class="partner">
+          <img class="big-logo" src="images/커넥소록.png" alt="CON:NECT">
+          <figcaption>디지털인문예술전공 문화 콘텐츠 동아리 CON:NECT</figcaption>
+        </figure>
+        <figure class="partner">
+          <img class="big-logo" src="images/사계.png" alt="사계">
+          <figcaption>미래융합스쿨 학생회 '사계'</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. 교수님 말씀 -->
+    <section class="slide divider centered">
       <div class="eyebrow">Message</div>
       <h2>교수님 말씀</h2>
-      <div class="sub">{김성우 교수님}</div>
     </section>
 
     <!-- 5. 캐릭터 공모전 시상 -->
     <section class="slide show">
       <div class="head">
-        <div class="eyebrow">Award · 03</div>
-        <h2>캐릭터 공모전 시상</h2>
+        <div class="eyebrow">SHOWCASE</div>
+        <h2>신규 캐릭터 공모전 시상</h2>
       </div>
       <div class="grid cols-3" data-grid="char"></div>
     </section>
@@ -559,7 +760,7 @@
     <section class="slide show">
       <div class="head">
         <div class="eyebrow">Showcase</div>
-        <h2>장서표 디자인</h2>
+        <h2>장서표 디자인 공모전 시상</h2>
       </div>
       <div class="grid cols-5" data-grid="ex"></div>
     </section>
@@ -568,7 +769,7 @@
     <section class="slide show">
       <div class="head">
         <div class="eyebrow">Showcase</div>
-        <h2>전시회 포스터</h2>
+        <h2>전시회 포스터 공모전 시상</h2>
       </div>
       <div class="grid cols-5" data-grid="poster"></div>
     </section>
@@ -588,19 +789,17 @@
     </section>
 
     <!-- 9. 단체사진 -->
-    <section class="slide divider">
+    <section class="slide divider centered">
       <div class="eyebrow">Group Photo</div>
       <h2>단체사진 촬영</h2>
     </section>
 
     <!-- 10. 끝 -->
-    <section class="slide end">
+    <section class="slide end centered">
       <div class="eyebrow">Thank you</div>
       <h2>감사합니다</h2>
       <div class="sub">뒷풀이 장소: 별미닭갈비</div>
     </section>
-
-    <div class="hint" id="hint">← → 로 이동 · F 풀스크린</div>
 
     <!-- 라이트박스 -->
     <div class="lightbox" id="lightbox" data-ui>
@@ -620,15 +819,15 @@
     const WORKS = {
       char: [
         {
-          rank: '대상', name: '디숭이', author: '김지연<br>20232319 / 디지털인문예술전공', img: 'images/d-soong.png',
+          rank: '1st', name: '디숭이', author: '김지연<br>20232319 / 디지털인문예술전공', img: 'images/d-soong.png',
           desc: `아이디어가 반짝이는 눈을 가진 작은 원숭이 캐릭터이다. 새로운 것을 배우는 것을 좋아하며, 즐거운 경험과 창의적인 순간을 만들어가는 것을 목표로 한다. 호기심과 탐구심이 많아 주변의 작은 변화도 그냥 지나치지 않고 새로운 발견으로 이어 나가며, 배움을 통해 얻은 경험을 하나씩 쌓아 스스로 성장해 나간다. 눈 속의 반짝이는 플러스(+) 모양은 아이디어와 지식이 더해지는 순간을 의미하며, 작은 발견이 모아 더 큰 창의성으로 이어짐을 상징한다.`
         },
         {
-          rank: '최우수상', name: '디푸', author: '이지현<br>20236632 / 디지털인문예술전공', img: 'images/dfoo.png',
+          rank: '2nd', name: '디푸', author: '이지현<br>20236632 / 디지털인문예술전공', img: 'images/dfoo.png',
           desc: `디지털(Digital), 디자인(Design), 데이터(Data)를 상징하는 'D'와 미래(Future)의 'F'를 빅풋(Foot)의 발자국과 결합하여 탄생한 '디푸(D-Foo)'. 현대 사회의 핵심 키워드와 우리 전공이 지향하는 가치를 하나로 묶어, 불확실한 미래를 확신으로 개척해 나가는 디지털인문예술인의 자화상을 시각화했다.`
         },
         {
-          rank: '우수상', name: '도도', author: '조영은<br>20242577 / 미디어커뮤니케이션전공', img: 'images/dodo.png',
+          rank: '3rd', name: '도도', author: '조영은<br>20242577 / 미디어커뮤니케이션전공', img: 'images/dodo.png',
           desc: `디인예 학생들과 교수님들의 사랑을 듬뿍 받고 자라 츄르를 과다 섭취한 바람에 디룩디룩 살이 찌고 말았지만 어떤 고양이보다 젠틀하다. 세상에서 가장 친절하고 사람 친화적인 고양이. "디인예"의 마스코트.`
         },
       ],
